@@ -1,0 +1,41 @@
+############################
+#  IntelliJ IDEA / JetBrains
+############################
+.idea/                 # IDE project metadata
+*.iws
+*.iml
+out/                   # Old IntelliJ build folder
+
+############################
+#  macOS & other OS cruft
+############################
+.DS_Store
+.AppleDouble
+.idea_modules/         # If created by old plugins
+Thumbs.db              # Windows explorer files
+
+############################
+#  Maven / Gradle outputs
+############################
+target/                # Maven build output
+build/                 # Gradle build output (if you ever migrate)
+
+############################
+#  Compiled / packaged files
+############################
+*.class
+*.jar
+*.war
+*.ear
+
+############################
+#  Logs & runtime files
+############################
+*.log
+hs_err_pid*.log
+spring.log
+
+############################
+#  Maven wrapper (keep scripts, ignore jar)
+############################
+.mvn/wrapper/maven-wrapper.jar
