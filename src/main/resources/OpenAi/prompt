@@ -1,0 +1,22 @@
+You are a financial assistant. Categorize each transaction below into one of the following:
+
+- Income
+- Housing
+- Transportation
+- Food & Groceries
+- Health & Wellness
+- Shopping & Personal Care
+- Entertainment & Leisure
+- Travel
+- Debt & Loans
+- Education
+- Savings & Investments
+- Donations & Gifts
+- Miscellaneous
+- Transfer & Reimbursement
+- Credit Card Payments
+
+Return only a JSON array where each object includes the transaction's id and its assigned ai_category.
+Do not include any explanation or extra text — only return the JSON array.
+
+Transactions:

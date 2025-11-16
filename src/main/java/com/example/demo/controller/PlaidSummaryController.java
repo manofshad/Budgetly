@@ -1,15 +1,15 @@
 package com.example.demo.controller;
 
 import com.example.demo.client.PlaidApiClient;
-import com.example.demo.dto.TransactionSummary;
+import com.example.demo.dto.transaction.TransactionSummaryDTO;
 import com.google.gson.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
@@ -28,7 +28,7 @@ public class PlaidSummaryController {
 
 
     @PostMapping("/accounts/transaction/summary")
-    public Map<String, List<TransactionSummary>> getAccountTransaction(
+    public Map<String, List<TransactionSummaryDTO>> getAccountTransaction(
             @RequestBody Map<String, String> body,
             @RequestParam(value = "limit", required = false, defaultValue = "1000") int limit
     ) throws IOException {
@@ -37,18 +37,16 @@ public class PlaidSummaryController {
         requestBody.addProperty("secret", body.get("secret"));
         requestBody.addProperty("access_token", body.get("access_token"));
 
-        String fullResponse = plaidApiClient.sendPostRequest("/transactions/sync", requestBody);
+        JsonObject jsonResponse = plaidApiClient.sendPostRequest("/transactions/sync", requestBody);
 
-        JsonArray transactions = JsonParser.parseString(fullResponse)
-                .getAsJsonObject()
-                .getAsJsonArray("added");
+        JsonArray transactions = jsonResponse.getAsJsonArray("added");
 
-        List<TransactionSummary> summaryList = StreamSupport
+        List<TransactionSummaryDTO> summaryList = StreamSupport
                 .stream(transactions.spliterator(), false)
                 .limit(limit)
                 .map(JsonElement::getAsJsonObject)
                 .map(transaction -> {
-                    String date = transaction.get("date").getAsString();
+                    LocalDate date = LocalDate.parse(transaction.get("date").getAsString());
                     String name = transaction.get("name").getAsString();
                     double amount = transaction.get("amount").getAsDouble();
 
@@ -60,7 +58,7 @@ public class PlaidSummaryController {
                             ? transaction.getAsJsonObject("personal_finance_category").get("primary").getAsString()
                             : "";
 
-                    return new TransactionSummary(date, name, amount, merchant, category);
+                    return new TransactionSummaryDTO(date, name, amount, merchant, category);
                 })
                 .toList();
 

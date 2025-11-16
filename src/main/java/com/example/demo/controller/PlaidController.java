@@ -21,7 +21,7 @@ public class PlaidController {
     }
 
     @PostMapping("/create-link-token")
-    public String createLinkToken(@RequestBody Map<String, String> body) throws IOException {
+    public Map<String, Object> createLinkToken(@RequestBody Map<String, String> body) throws IOException {
         JsonObject requestBody = new JsonObject();
         requestBody.addProperty("client_id", body.get("client_id"));
         requestBody.addProperty("secret", body.get("secret"));
@@ -34,36 +34,40 @@ public class PlaidController {
         requestBody.add("products", gson.toJsonTree(new String[]{"transactions"}));
         requestBody.add("country_codes", gson.toJsonTree(new String[]{"US"}));
 
-        return plaidApiClient.sendPostRequest("/link/token/create", requestBody);
+        JsonObject response = plaidApiClient.sendPostRequest("/link/token/create", requestBody);
+        return new Gson().fromJson(response, Map.class);
     }
 
     @PostMapping("/exchange-public-token")
-    public String exchangePublicToken(@RequestBody Map<String, String> body) throws IOException {
+    public Map<String, Object> exchangePublicToken(@RequestBody Map<String, String> body) throws IOException {
         JsonObject requestBody = new JsonObject();
         requestBody.addProperty("client_id", body.get("client_id"));
         requestBody.addProperty("secret", body.get("secret"));
         requestBody.addProperty("public_token", body.get("public_token"));
 
-        return plaidApiClient.sendPostRequest("/item/public_token/exchange", requestBody);
+        JsonObject response = plaidApiClient.sendPostRequest("/item/public_token/exchange", requestBody);
+        return new Gson().fromJson(response, Map.class);
     }
 
     @PostMapping("/accounts/balance")
-    public String getAccountBalance(@RequestBody Map<String, String> body) throws IOException {
+    public Map<String, Object> getAccountBalance(@RequestBody Map<String, String> body) throws IOException {
         JsonObject requestBody = new JsonObject();
         requestBody.addProperty("client_id", body.get("client_id"));
         requestBody.addProperty("secret", body.get("secret"));
         requestBody.addProperty("access_token", body.get("access_token"));
 
-        return plaidApiClient.sendPostRequest("/accounts/balance/get", requestBody);
+        JsonObject response = plaidApiClient.sendPostRequest("/accounts/balance/get", requestBody);
+        return new Gson().fromJson(response, Map.class);
     }
 
     @PostMapping("/accounts/transaction")
-    public String getAccountTransaction(@RequestBody Map<String, String> body) throws IOException {
+    public Map<String, Object> getAccountTransaction(@RequestBody Map<String, String> body) throws IOException {
         JsonObject requestBody = new JsonObject();
         requestBody.addProperty("client_id", body.get("client_id"));
         requestBody.addProperty("secret", body.get("secret"));
         requestBody.addProperty("access_token", body.get("access_token"));
 
-        return plaidApiClient.sendPostRequest("/transactions/sync", requestBody);
+        JsonObject response = plaidApiClient.sendPostRequest("/transactions/sync", requestBody);
+        return new Gson().fromJson(response, Map.class);
     }
 }
